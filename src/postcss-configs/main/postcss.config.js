@@ -12,14 +12,15 @@ module.exports = cfg => {
 			require('postcss-sort-media-queries')(),
 			require('autoprefixer')(),
 			dev ? null : require('cssnano')({
-				preset: ['default', {
-					colormin: false,
-					cssDeclarationSorter: false,
-					mergeRules: false,
+				disable: ['colormin'],
+				options: {
+					merge: {
+						rules: false
+					},
 					minifySelectors: {
 						convertToIs: false
 					}
-				}]
+				}
 			})
 		]
 	};
